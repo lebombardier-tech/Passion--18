@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7046A5">
+<title>PASSION 18+ - Annonces adultes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f2fa;
+  color: #30253d;
+}
+
+header {
+  background: #7046a5;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 0 0 22px 22px;
+}
+
+header h1 {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+header p {
+  font-size: 13px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: bold;
+  background: #7046a5;
+  color: white;
+}
+
+button.secondary {
+  background: #e8def4;
+  color: #58358b;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 12px;
+}
+
+.section {
+  background: white;
+  border-radius: 15px;
+  padding: 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #3320440c;
+}
+
+h2 {
+  color: #7046a5;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 14px;
+  border: 1px solid #ddd3eb;
+  border-radius: 9px;
+  background: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+label {
+  font-size: 14px;
+  line-height: 1.5;
+  display: block;
+  margin: 10px 0;
+}
+
+.check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.check input {
+  width: auto;
+  margin-top: 4px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.plan {
+  border: 1px solid #e2d6f0;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.plan strong {
+  display: block;
+  color: #7046a5;
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ad {
+  background: #faf8fd;
+  border: 1px solid #eee7f5;
+  padding: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ad img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.ad h3 {
+  margin: 8px 0 4px;
+  font-size: 15px;
+}
+
+.small {
+  font-size: 12px;
+  color: #75677f;
+}
+
+.notice {
+  background: #f3edfa;
+  color: #58358b;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+#message {
+  margin-top: 12px;
+  color: #58358b;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #766b80;
+  padding: 22px;
+  font-size: 12px;
+}
+
+@media(max-width:380px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PASSION 18+</h1>
+  <p>L'espace des adultes</p>
+  <p>Profils et annonces entre adultes</p>
+</header>
+
+<nav>
+  <button onclick="goTo('accueil')">Accueil</button>
+  <button onclick="goTo('publication')">Publier</button>
+  <button onclick="goTo('tarifs')">Tarifs</button>
+</nav>
+
+<main>
+
+<section class="section" id="accueil">
+  <h2>Bienvenue sur PASSION 18+</h2>
+  <p>
+    Découvrez les profils et les annonces de personnes majeures.
+    Publiez votre profil dans le respect des règles de la plateforme.
+  </p>
+  <div class="notice" style="margin-top:15px">
+    Accès réservé aux personnes de 18 ans et plus.
+    Les images explicites et la nudité sont interdites.
+  </div>
+</section>
+
+<section class="section" id="publication">
+  <h2>Créer une publication</h2>
+
+  <form id="adForm">
+
+    <label>Nom ou pseudonyme</label>
+    <input id="pseudo" type="text"
+      maxlength="40" placeholder="Votre pseudonyme" required>
+
+    <label>Titre de la publication</label>
+    <input id="titre" type="text"
+      maxlength="70" placeholder="Titre de votre annonce" required>
+
+    <label>Catégorie</label>
+    <select id="categorie" required>
+      <option value="">Choisir une catégorie</option>
+      <option>Profil adulte</option>
+      <option>Rencontre</option>
+      <option>Présentation personnelle</option>
+      <option>Autre annonce autorisée</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="description"
+      maxlength="500"
+      placeholder="Présentez votre annonce..."
+      required></textarea>
+
+    <label>Photo de présentation</label>
+    <input id="photo" type="file"
+      accept="image/jpeg,image/png,image/webp" required>
+
+    <div class="notice">
+      Les photos doivent être non explicites et représenter
+      des personnes majeures ayant consenti à leur publication.
+      Les images seront soumises à modération avant toute diffusion.
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="majorite" required>
+      Je confirme avoir au moins 18 ans.
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="consentement" required>
+      Je confirme avoir les droits et les autorisations nécessaires
+      pour publier cette photo.
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="regles" required>
+      J'accepte les règles de publication de PASSION 18+.
+    </label>
+
+    <button type="submit" style="width:100%">
+      Soumettre à la modération
+    </button>
+
+    <div id="message" aria-live="polite"></div>
+
+  </form>
+</section>
+
+<section class="section" id="tarifs">
+  <h2>Nos formules</h2>
+
+  <div class="plans">
+
+    <div class="plan">
+      <h3>Publication 7 jours</h3>
+      <strong>2 000 FCFA</strong>
+      <p class="small">Une annonce pendant 7 jours.</p>
+      <button class="secondary"
+        onclick="selectPlan('Publication 7 jours')">
+        Choisir
+      </button>
+    </div>
+
+    <div class="plan">
+      <h3>Publication 30 jours</h3>
+      <strong>5 000 FCFA</strong>
+      <p class="small">Une annonce pendant 30 jours.</p>
+      <button class="secondary"
+        onclick="selectPlan('Publication 30 jours')">
+        Choisir
+      </button>
+    </div>
+
+    <div class="plan">
+      <h3>Essentiel</h3>
+      <strong>5 000 FCFA/mois</strong>
+      <p class="small">Formule mensuelle.</p>
+      <button class="secondary"
+        onclick="selectPlan('Essentiel')">
+        Choisir
+      </button>
+    </div>
+
+    <div class="plan">
+      <h3>Premium</h3>
+      <strong>10 000 FCFA/mois</strong>
+      <p class="small">Formule mensuelle supérieure.</p>
+      <button class="secondary"
+        onclick="selectPlan('Premium')">
+        Choisir
+      </button>
+    </div>
+
+  </div>
+
+  <div class="notice" style="margin-top:15px">
+    Paiements désactivés dans cette version de démonstration.
+    Les tarifs et abonnements sont à confirmer avant commercialisation.
+  </div>
+
+  <p id="planMessage" class="small"></p>
+</section>
+
+<section class="section">
+  <h2>Publications de démonstration</h2>
+  <div class="preview" id="annonces">
+    <p class="small">Aucune annonce publiée pour le moment.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  PASSION 18+ — Plateforme réservée aux adultes.
+  <br><br>
+  Règles de publication | Confidentialité | Contact
+  <br><br>
+  © 2026 PASSION 18+
+</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function selectPlan(plan) {
+  document.getElementById("planMessage").textContent =
+    "Formule sélectionnée : " + plan +
+    ". Le paiement sera disponible après validation du prestataire.";
+}
+
+const photoInput = document.getElementById("photo");
+let selectedPhoto = null;
+
+photoInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) {
+    selectedPhoto = null;
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("La photo ne doit pas dépasser 5 Mo.");
+    this.value = "";
+    selectedPhoto = null;
+    return;
+  }
+
+  selectedPhoto = file;
+});
+
+document.getElementById("adForm").addEventListener(
+  "submit", function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    if (!selectedPhoto) {
+      alert("Sélectionnez une photo.");
+      return;
+    }
+
+    document.getElementById("message").textContent =
+      "Votre demande est enregistrée uniquement dans cette démonstration. " +
+      "Aucune publication publique n'a été effectuée.";
+
+    this.reset();
+    selectedPhoto = null;
+  }
+);
+</script>
+
+</body>
+</html>
